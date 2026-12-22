@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Doctor – Diagnosis Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="background:var(--bg-page); min-height:100vh; display:flex; flex-direction:column;">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <a href="/" style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem; color:var(--text-primary);">
+                <i class="fa-solid fa-wheat-awn text-primary" style="font-size:1.3rem;"></i> AI Crop Doctor
+            </a>
+        </div>
+        <div class="topbar-right">
+            <a href="/#detection" class="btn-primary" style="padding:8px 16px; font-size:0.88rem;">
+                <i class="fa-solid fa-camera"></i> Analyze Another Leaf
+            </a>
+        </div>
+    </header>
+
+    <main class="content-body" style="max-width:900px; margin:40px auto; padding:0 20px; flex:1;">
+        <div class="result-card-wrap" style="box-shadow:var(--shadow-md);">
+            <div class="result-hero-header" style="padding:28px;">
+                <div>
+                    <span class="result-crop-tag">Diagnostic Report</span>
+                    <h2>{{ prediction }}</h2>
+                    <div style="margin-top:10px;">
+                        <span class="badge-status {{ 'healthy' if 'Healthy' in status else 'diseased' }}">
+                            {{ status }}
+                        </span>
+                        {% if severity and severity != 'None' %}
+                        <span class="badge-severity {{ severity.lower() }}" style="margin-left:8px;">
+                            Severity: {{ severity }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 280px 1fr; border-bottom:1px solid var(--border-subtle);">
+                <div style="background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                    <img src="{{ url_for('uploaded_file', filename=image_path) }}" alt="Diagnosed Leaf" style="width:100%; height:260px; object-fit:cover;">
+                </div>
+                <div style="padding:24px; background:#f8fafc; display:flex; flex-direction:column; justify-content:center;">
+                    <div class="confidence-labels" style="margin-bottom:8px;">
+                        <strong>Diagnostic Confidence Score</strong>
+                        <span style="color:var(--primary); font-weight:800; font-size:1.1rem;">{{ confidence }}%</span>
+                    </div>
+                    <div class="confidence-track" style="height:10px; margin-bottom:16px;">
+                        <div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+                    </div>
+                    {% if symptoms %}
+                    <p style="font-size:0.88rem; color:var(--text-secondary);">
+                        <strong>Observed Symptoms:</strong> {{ symptoms }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="padding:28px;">
+                <h4 style="margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-kit-medical text-primary"></i> Suggested Treatment & Fungicide
+                </h4>
+                <p style="color:var(--text-secondary); line-height:1.7; margin-bottom:24px;">{{ treatment }}</p>
+
+                <h4 style="margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-seedling text-primary"></i> Recommended Fertilizer & Nutrition
+                </h4>
+                <p style="color:var(--text-secondary); line-height:1.7; margin-bottom:28px;">{{ fertilizer }}</p>
+
+                <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                    <a href="/#detection" class="btn-primary">
+                        <i class="fa-solid fa-camera"></i> Diagnose Another Leaf
+                    </a>
+                    <a href="/#history" class="btn-outline-white" style="color:var(--text-secondary); border-color:var(--border-subtle); background:var(--bg-subtle);">
+                        <i class="fa-solid fa-clock-rotate-left"></i> View Full Prediction History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div>© 2026 <strong>AI Crop Doctor</strong> – Smart Agriculture Through AI.</div>
+        <div>Powered by <strong>TensorFlow MobileNetV2</strong></div>
+    </footer>
+
+</body>
+</html>
